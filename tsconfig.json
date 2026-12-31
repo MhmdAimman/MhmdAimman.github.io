@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["DOM","DOM.Iterable","ESNext"],
+    "strict": true, "noEmit": true, "module": "ESNext", "moduleResolution": "Bundler",
+    "skipLibCheck": true, "jsx": "react-jsx", "isolatedModules": true,
+    "types": ["vite/client","node"]
+  },
+  "include": ["src","vite.config.ts","tests","playwright.config.ts"]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "aimman-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3100",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "resume": "node scripts/resume.mjs",
+    "check:release": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@fontsource-variable/space-grotesk": "^5",
+    "@fontsource-variable/geist": "^5",
+    "three": "^0.183.0",
+    "@react-three/fiber": "^9",
+    "@react-three/drei": "^10",
+    "@react-three/postprocessing": "^3",
+    "postprocessing": "^6",
+    "gsap": "^3",
+    "lenis": "^1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.58.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7",
+    "@vitejs/plugin-react": "^5",
+    "@types/three": "^0.183.0"
+  }
+}

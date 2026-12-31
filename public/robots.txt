@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhmdaimman.github.io/sitemap.xml
