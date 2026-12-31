@@ -31,9 +31,26 @@ jobs:
         with:
           path: dist
 
-  deploy:
+  pages-source:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      mode: ${{ steps.source.outputs.mode }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    # Branch-based Pages already publishes the compiled files on main.
+    if: needs.pages-source.outputs.mode == 'workflow'
+    needs: pages-source
     runs-on: ubuntu-latest
     permissions:
       contents: read

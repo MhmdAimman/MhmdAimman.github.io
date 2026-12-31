@@ -1,4 +1,4 @@
-export const contentReadiness: 'draft' | 'ready' = 'draft';
+export const contentReadiness: 'draft' | 'ready' = 'ready';
 export const profile = {
   name: 'Mohammed Aimman',
   role: 'Forward Deployed Engineering Intern',

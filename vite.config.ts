@@ -1,11 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 export default defineConfig({
+  root: 'src',
+  publicDir: '../public',
   plugins: [react()],
   server: { fs: { deny: ['.env', '.env.*', '**/.git/**', '**/.previous-portfolio/**'] } },
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     rollupOptions: {
-      input: ['index.html', 'projects/book-my-cook/index.html', 'projects/focuslock/index.html'],
+      input: ['src/index.html', 'src/projects/book-my-cook/index.html', 'src/projects/focuslock/index.html'],
       output: {
         onlyExplicitManualChunks: true,
         manualChunks(id) {

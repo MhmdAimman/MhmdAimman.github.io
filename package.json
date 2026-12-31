@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
+    "prepare:pages": "npm run check:release && npm run build && node scripts/prepare-pages.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 3100",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",

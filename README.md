@@ -30,7 +30,7 @@ Start in [src/data/portfolio.ts](src/data/portfolio.ts). Edit the profile, email
 - **Résumé** — A two-page PDF generated from the portfolio facts is included in `public/resume.pdf`. Run `npm run resume` after content changes with Chromium installed, or replace the file with your own PDF. The generator overwrites that path.
 - **Contact** — The form validates fields and composes a `mailto:` draft in the visitor’s email app. The visitor sends the message there. The site stores no submissions and needs no credentials. A direct email link and copy control are also available.
 - **Projects** — The two routes are `/projects/book-my-cook/` and `/projects/focuslock/`. Their illustrations are HTML/CSS concept mockups. Add approved implementation images using the relevant project's `screenshots` array with `{ src, alt }` entries. Keep planned features, expected outcomes and the proposed security layer labeled until verified. Keep confidential employer and client materials out of the site.
-- **Metadata** — Update the HTML files, `public/sitemap.xml`, `public/robots.txt`, legacy redirect canonicals and the social preview if the domain or personal details change.
+- **Metadata** — Update the HTML files under `src/`, `public/sitemap.xml`, `public/robots.txt`, legacy redirect canonicals and the social preview if the domain or personal details change.
 
 ## Scenes and controls
 
@@ -56,6 +56,8 @@ Stop any existing preview on port 3100 first. Tests start a separate Vite previe
 
 The build assumes root-domain hosting. Upload the **contents of dist/** to a static host with directory indexes enabled. Both case studies have their own generated HTML entry point, so no SPA rewrite is required. Legacy section URLs redirect to the matching section.
 
-The existing GitHub Pages workflow builds and tests the site on changes to `main`. Set **Settings → Pages → Source** to **GitHub Actions**. The deployment job retains the repository’s draft safeguard. After reviewing the profile, links, résumé and project status, set `contentReadiness` to `'ready'` in the data file, run `npm run check:release`, then push the reviewed changes to `main`. Local builds work while the status is draft.
+GitHub Pages can publish the root of `main` directly. Edit the source in `src/` and `public/`. After reviewing the content, set `contentReadiness` to `'ready'` in the data file and run `npm run prepare:pages` followed by `npm test`. Commit the generated root files, project pages and `assets/` alongside the source changes and push to `main`. The preparation command checks release readiness, builds the site and copies the compiled files into the publishing directory. Local builds still work with draft content.
+
+The workflow also builds and tests changes to `main`. If the repository's Pages source is switched to **GitHub Actions**, the workflow deploys the tested `dist/` artifact after checking release readiness.
 
 Space Grotesk and Geist are self-hosted through Fontsource. Their OFL license files are included in `public/`. No Pinterest imagery or third-party project screenshots are bundled.

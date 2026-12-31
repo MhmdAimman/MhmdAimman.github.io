@@ -14,4 +14,4 @@ The Vite production build passed TypeScript checking and emitted the home page, 
 
 [Desktop view](preview/desktop.jpg) · [Mobile view](preview/mobile.jpg) · [About](preview/about.jpg) · [Timeline](preview/experience.jpg)
 
-This verification used software WebGL and emulated mobile viewports. It does not establish sustained 60 FPS, mobile battery usage, haptic response on physical hardware, or accessibility across all browsers and assistive technologies. The contact form hands off to a local email application. Testing did not send a message. No deployment was performed.
+This verification used software WebGL and emulated mobile viewports. It does not establish sustained 60 FPS, mobile battery usage, haptic response on physical hardware, or accessibility across all browsers and assistive technologies. The contact form hands off to a local email application. Testing did not send a message.
